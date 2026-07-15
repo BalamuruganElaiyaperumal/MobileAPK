@@ -1,0 +1,7 @@
+package com.market.management.dto;
+
+public class OrderListDTO {
+	
+	  private String userCode;
+
+}

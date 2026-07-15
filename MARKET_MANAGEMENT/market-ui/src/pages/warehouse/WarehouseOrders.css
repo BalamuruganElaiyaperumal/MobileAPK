@@ -1,0 +1,913 @@
+* {
+  box-sizing: border-box;
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.warehouse-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background: #f5f6f8;
+
+  padding: 20px;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.warehouse-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 20px;
+}
+
+
+/* =========================
+   HEADER LEFT
+========================= */
+
+.warehouse-title-section {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  min-width: 0;
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.warehouse-back-button {
+  width: 40px;
+
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius: 50%;
+
+  background: #ffffff;
+
+  color: #334155;
+
+  font-size: 17px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 2px 8px
+    rgba(0, 0, 0, 0.10);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+.warehouse-back-button:hover {
+  background: #e2e8f0;
+}
+
+
+.warehouse-back-button:active {
+  transform: scale(0.95);
+}
+
+
+/* =========================
+   HEADER TITLE
+========================= */
+
+.warehouse-header h2 {
+  margin: 0;
+
+  font-size: 24px;
+
+  color: #222;
+}
+
+
+.warehouse-header p {
+  margin: 5px 0 0;
+
+  font-size: 14px;
+
+  color: #777;
+}
+
+
+/* =========================
+   REFRESH BUTTON
+========================= */
+
+.refresh-button {
+  flex-shrink: 0;
+
+  border: none;
+
+  padding: 10px 16px;
+
+  border-radius: 8px;
+
+  background: #333;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+.refresh-button:hover {
+  background: #111;
+}
+
+
+.refresh-button:disabled {
+  opacity: 0.7;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message-box {
+  width: 100%;
+
+  padding: 13px 16px;
+
+  margin-bottom: 16px;
+
+  border-radius: 8px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+
+.success-message {
+  background: #dcfce7;
+
+  color: #166534;
+
+  border: 1px solid #86efac;
+}
+
+
+.error-message {
+  background: #fee2e2;
+
+  color: #991b1b;
+
+  border: 1px solid #fca5a5;
+}
+
+
+.message-close {
+  flex-shrink: 0;
+
+  border: none;
+
+  background: transparent;
+
+  color: inherit;
+
+  font-size: 22px;
+
+  cursor: pointer;
+
+  padding: 0 4px;
+}
+
+
+/* =========================
+   ORDER LIST
+========================= */
+
+.order-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+
+/* =========================
+   ORDER CARD
+========================= */
+
+.warehouse-order-card {
+  background: white;
+
+  border-radius: 12px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 2px 10px
+    rgba(0, 0, 0, 0.07);
+}
+
+
+/* =========================
+   ORDER SUMMARY
+========================= */
+
+.order-summary {
+  padding: 16px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease;
+}
+
+
+.order-summary:hover {
+  background: #fafafa;
+}
+
+
+.order-number {
+  font-size: 16px;
+
+  font-weight: 700;
+
+  color: #222;
+}
+
+
+.shop-code {
+  margin-top: 5px;
+
+  font-size: 13px;
+
+  color: #777;
+}
+
+
+.summary-right {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+  display: inline-block;
+
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+.pending {
+  background: #fff3cd;
+
+  color: #856404;
+}
+
+
+.confirmed {
+  background: #d1ecf1;
+
+  color: #0c5460;
+}
+
+
+.arrow {
+  font-size: 12px;
+
+  color: #777;
+}
+
+
+/* =========================
+   ORDER DETAILS
+========================= */
+
+.order-details {
+  border-top: 1px solid #eee;
+
+  padding: 16px;
+
+  overflow-x: auto;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================
+   ITEMS TABLE STYLE
+========================= */
+
+.items-header,
+.item-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(200px, 2fr)
+    minmax(70px, 0.7fr)
+    minmax(110px, 1fr)
+    minmax(110px, 1fr);
+
+  gap: 10px;
+
+  align-items: center;
+
+  min-width: 650px;
+}
+
+
+.items-header {
+  padding-bottom: 10px;
+
+  color: #888;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+
+.item-row {
+  padding: 12px 0;
+
+  border-top:
+    1px solid #f0f0f0;
+}
+
+
+/* =========================
+   PRODUCT INFO
+========================= */
+
+.product-info {
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+}
+
+
+.product-info strong {
+  font-size: 14px;
+
+  color: #222;
+
+  word-break: break-word;
+}
+
+
+.product-info small {
+  margin-top: 3px;
+
+  color: #888;
+
+  font-size: 12px;
+}
+
+
+/* =========================
+   QUANTITY
+========================= */
+
+.quantity {
+  font-size: 14px;
+
+  color: #333;
+}
+
+
+/* =========================
+   PRICE INPUT
+========================= */
+
+.price-input {
+  width: 90px;
+
+  max-width: 100%;
+
+  padding: 8px;
+
+  border: 1px solid #ddd;
+
+  border-radius: 6px;
+
+  font-size: 14px;
+
+  outline: none;
+}
+
+
+.price-input:focus {
+  border-color: #2563eb;
+
+  box-shadow:
+    0 0 0 3px
+    rgba(37, 99, 235, 0.08);
+}
+
+
+.confirmed-rate {
+  font-weight: 600;
+
+  color: #333;
+}
+
+
+.item-total {
+  font-weight: 600;
+
+  color: #166534;
+}
+
+
+/* =========================
+   SHOP TOTAL
+========================= */
+
+.order-total {
+  margin-top: 15px;
+
+  padding: 15px 0;
+
+  border-top:
+    2px solid #eee;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  font-size: 17px;
+}
+
+
+.order-total span {
+  color: #64748b;
+
+  font-weight: 500;
+}
+
+
+.order-total strong {
+  color: #111827;
+
+  font-size: 18px;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.order-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  padding-top: 10px;
+}
+
+
+.confirm-button,
+.deliver-button {
+  border: none;
+
+  border-radius: 8px;
+
+  padding: 11px 18px;
+
+  color: white;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+
+
+.confirm-button:active,
+.deliver-button:active {
+  transform: scale(0.98);
+}
+
+
+.confirm-button {
+  background: #2563eb;
+}
+
+
+.confirm-button:hover {
+  background: #1d4ed8;
+}
+
+
+.deliver-button {
+  background: #16a34a;
+}
+
+
+.deliver-button:hover {
+  background: #15803d;
+}
+
+
+/* =========================
+   EMPTY / LOADING
+========================= */
+
+.empty-orders,
+.warehouse-loading {
+  background: white;
+
+  border-radius: 12px;
+
+  padding: 40px 20px;
+
+  text-align: center;
+
+  color: #777;
+
+  box-shadow:
+    0 2px 10px
+    rgba(0, 0, 0, 0.05);
+}
+
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+.order-details::-webkit-scrollbar {
+  height: 6px;
+}
+
+
+.order-details::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+
+.order-details::-webkit-scrollbar-thumb {
+  background: #bdbdbd;
+
+  border-radius: 10px;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+  .warehouse-page {
+    padding: 14px;
+  }
+
+
+  .warehouse-header h2 {
+    font-size: 21px;
+  }
+
+
+  .warehouse-header p {
+    font-size: 13px;
+  }
+
+
+  .items-header,
+  .item-row {
+    grid-template-columns:
+      minmax(180px, 1.6fr)
+      minmax(60px, 0.6fr)
+      minmax(100px, 1fr)
+      minmax(100px, 1fr);
+
+    gap: 8px;
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+  .warehouse-page {
+    padding: 12px;
+  }
+
+
+  /* HEADER */
+
+  .warehouse-header {
+    align-items: flex-start;
+
+    gap: 10px;
+
+    margin-bottom: 16px;
+  }
+
+
+  .warehouse-title-section {
+    align-items: flex-start;
+
+    gap: 9px;
+  }
+
+
+  /* BACK BUTTON */
+
+  .warehouse-back-button {
+    width: 38px;
+
+    height: 38px;
+
+    font-size: 15px;
+  }
+
+
+  /* TITLE */
+
+  .warehouse-header h2 {
+    font-size: 20px;
+  }
+
+
+  .warehouse-header p {
+    margin-top: 3px;
+
+    font-size: 12px;
+
+    line-height: 1.4;
+  }
+
+
+  /* REFRESH */
+
+  .refresh-button {
+    padding: 9px 12px;
+
+    font-size: 12px;
+  }
+
+
+  /* MESSAGE */
+
+  .message-box {
+    padding: 11px 12px;
+
+    font-size: 13px;
+  }
+
+
+  /* SUMMARY */
+
+  .order-summary {
+    padding: 14px 12px;
+  }
+
+
+  .order-number {
+    font-size: 15px;
+  }
+
+
+  .shop-code {
+    font-size: 12px;
+  }
+
+
+  .summary-right {
+    gap: 7px;
+  }
+
+
+  .status {
+    padding: 5px 8px;
+
+    font-size: 10px;
+  }
+
+
+  /* DETAILS */
+
+  .order-details {
+    padding: 12px;
+  }
+
+
+  .items-header,
+  .item-row {
+    grid-template-columns:
+      minmax(170px, 1.6fr)
+      minmax(55px, 0.6fr)
+      minmax(90px, 1fr)
+      minmax(95px, 1fr);
+
+    gap: 6px;
+
+    min-width: 520px;
+  }
+
+
+  .items-header {
+    font-size: 10px;
+  }
+
+
+  .product-info strong {
+    font-size: 12px;
+  }
+
+
+  .product-info small {
+    font-size: 10px;
+  }
+
+
+  .quantity {
+    font-size: 12px;
+  }
+
+
+  .price-input {
+    width: 75px;
+
+    padding: 7px 5px;
+
+    font-size: 12px;
+  }
+
+
+  .confirmed-rate {
+    font-size: 12px;
+  }
+
+
+  .item-total {
+    font-size: 12px;
+  }
+
+
+  /* TOTAL */
+
+  .order-total {
+    font-size: 15px;
+  }
+
+
+  .order-total strong {
+    font-size: 17px;
+  }
+
+
+  /* BUTTON */
+
+  .confirm-button,
+  .deliver-button {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 420px) {
+
+  .warehouse-page {
+    padding: 10px;
+  }
+
+
+  .warehouse-header {
+    gap: 8px;
+  }
+
+
+  .warehouse-title-section {
+    gap: 8px;
+  }
+
+
+  .warehouse-back-button {
+    width: 36px;
+
+    height: 36px;
+
+    font-size: 14px;
+  }
+
+
+  .warehouse-header h2 {
+    font-size: 18px;
+  }
+
+
+  .warehouse-header p {
+    font-size: 11px;
+  }
+
+
+  .refresh-button {
+    padding: 8px 10px;
+
+    font-size: 11px;
+  }
+
+
+  .order-summary {
+    padding: 12px 10px;
+  }
+
+
+  .order-number {
+    font-size: 14px;
+  }
+
+
+  .shop-code {
+    font-size: 11px;
+  }
+
+}

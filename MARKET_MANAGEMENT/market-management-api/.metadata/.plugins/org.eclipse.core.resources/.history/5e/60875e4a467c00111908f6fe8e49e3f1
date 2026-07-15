@@ -1,0 +1,9 @@
+package com.market.management.dto;
+
+import lombok.Data;
+
+@Data
+public class MenuRequestDTO {
+
+    private String role;
+}

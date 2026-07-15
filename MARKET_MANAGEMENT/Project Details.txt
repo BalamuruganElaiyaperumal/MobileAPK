@@ -1,0 +1,66 @@
+Frontend (UI)
+
+market-ui
+
+✅ Language: JavaScript (ES Modules)
+✅ Framework: React 19
+✅ Build Tool: Vite
+✅ Routing: React Router DOM
+✅ HTTP Calls: Axios
+✅ Icons: React Icons
+✅ Mobile Wrapper: Capacitor (Android)
+
+package.json la irukura dependencies:
+
+React 19
+Vite
+Axios
+React Router DOM
+React Icons
+Capacitor Android
+Backend (API)
+
+market-management-api
+
+✅ Language: Java
+✅ Framework: Spring Boot 4.1.0
+✅ Java Version: 21
+✅ Build Tool: Gradle
+✅ Database: MySQL
+✅ ORM: Spring Data JPA
+✅ Security: Spring Security + JWT
+✅ Validation: Spring Validation
+Mobile App
+
+market-ui/android folder irukku.
+
+Athula:
+
+✅ Android Studio project create pannirukanga.
+✅ Capacitor integrate pannirukanga.
+✅ dist folder irukku (React build generated).
+✅ capacitor.config.json irukku.
+
+So intha project APK build pannirukanga (at least Android project successfully generate pannirukanga). Android folder irukkarathu app build setup complete-nu kaamikuthu.
+
+Overall Tech Stack
+Module	Technology
+UI	React + JavaScript + Vite
+API	Java + Spring Boot
+Database	MySQL
+Authentication	JWT
+Build	Gradle
+Mobile	Capacitor Android
+APK	✔ Supported
+
+Enaku theriyura maari idhu web application-a React la develop panni, atha Capacitor use panni Android APK-a convert pannirukanga.
+
+Naan innum deep-a check panni solla mudiyum:
+
+APK generate aguma illaya?
+Play Store-ku ready-a?
+Code quality eppadi iruku?
+Architecture (MVC, package structure, security) nalla iruka?
+Improvements enna panna vendum?
+
+Adhayum complete review pannitu report kudukalam.

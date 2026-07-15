@@ -1,0 +1,5 @@
+package com.market.management.controller;
+
+public class MenuController {
+
+}

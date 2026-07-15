@@ -1,0 +1,5 @@
+package com.market.management.model;
+
+public class MenuRoleMapping {
+
+}

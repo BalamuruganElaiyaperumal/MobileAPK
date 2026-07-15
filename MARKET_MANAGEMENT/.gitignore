@@ -1,0 +1,32 @@
+# React
+node_modules/
+build/
+dist/
+.env
+.env.*
+
+# Spring Boot / Java
+target/
+bin/
+.gradle/
+build/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+.settings/
+.project
+.classpath
+.springBeans
+.sts4-cache/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.dbmarket-management-api/spring-ai/src/main/resources/application.properties
+application.properties

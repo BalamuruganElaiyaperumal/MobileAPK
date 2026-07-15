@@ -1,0 +1,5 @@
+package com.market.management.dto;
+
+public class MenuDTO {
+
+}
